@@ -1,0 +1,312 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyHub | Learn Smarter</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f4f7fc;color:#26334a}
+header{background:white;padding:18px 8%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px #00000010}
+.logo{font-size:25px;font-weight:bold;color:#2463eb;cursor:pointer}
+nav a{text-decoration:none;color:#26334a;margin-left:20px;font-weight:bold;cursor:pointer}
+.hero{background:#2463eb;color:white;padding:60px 8%;text-align:center}
+.hero h1{font-size:40px;margin-bottom:15px}
+.hero p{margin-bottom:22px}
+.search{padding:13px;width:90%;max-width:450px;border:0;border-radius:8px;font-size:16px}
+.container{padding:40px 8%}
+.section-title{margin-bottom:22px;font-size:28px}
+.subject-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.subject-card{background:white;padding:25px;border-radius:12px;box-shadow:0 3px 12px #00000010;cursor:pointer;transition:.2s}
+.subject-card:hover{transform:translateY(-5px)}
+.subject-card h3{color:#2463eb;margin:12px 0}
+.subject-icon{font-size:35px}
+button{background:#2463eb;color:white;border:0;padding:11px 18px;border-radius:7px;cursor:pointer;margin-top:12px}
+button:hover{background:#1749b8}
+.page{background:white;padding:30px;border-radius:12px;box-shadow:0 3px 12px #00000010}
+.back{color:#2463eb;cursor:pointer;display:inline-block;margin-bottom:20px}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:25px 0}
+.tabs button{background:#e8eefc;color:#2463eb}
+.tabs button.active{background:#2463eb;color:white}
+.lesson p{line-height:1.8;margin:15px 0}
+.question{background:#f4f7fc;padding:18px;margin:15px 0;border-radius:8px}
+.question label{display:block;margin:12px 0;cursor:pointer}
+input[type=text],textarea,select{width:100%;padding:12px;border:1px solid #ccd4e2;border-radius:7px;margin:10px 0;font-size:15px}
+textarea{min-height:100px;resize:vertical}
+input[type=radio]{margin-right:8px}
+.result{margin-top:20px;padding:18px;background:#e8f5e9;border-radius:8px;font-weight:bold;line-height:1.8}
+.wrong{background:#fff0f0;border-left:4px solid #e04444;padding:12px;margin-top:12px;border-radius:5px}
+.correct{color:#168344;font-weight:bold;margin-top:10px}
+.muted{color:#68758b;margin-top:8px}
+.form-box{background:#f4f7fc;padding:20px;border-radius:10px;margin-top:20px}
+footer{background:#17243b;color:white;text-align:center;padding:25px;margin-top:50px}
+@media(max-width:600px){header{padding:15px 5%}nav a{margin-left:8px;font-size:14px}.hero h1{font-size:30px}.container{padding:30px 5%}.page{padding:20px}}
+
+.profile-panel{background:white;padding:24px;border-radius:12px;margin-bottom:28px;box-shadow:0 3px 12px #00000010}
+.profile-top{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;align-items:center}
+.rank-name{font-size:25px;color:#2463eb;font-weight:bold;margin:8px 0}
+.progress-track{height:12px;background:#e8eefc;border-radius:20px;overflow:hidden;margin:10px 0}
+.progress-fill{height:100%;background:#2463eb;border-radius:20px}
+.profile-stats{display:flex;gap:20px;flex-wrap:wrap;margin-top:15px}
+.profile-stats span{background:#f4f7fc;padding:10px 14px;border-radius:8px}
+.subject-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.subject-actions button{margin-top:0}
+button.secondary{background:#68758b}button.danger{background:#d94343}button.small{padding:8px 12px;font-size:13px}
+.edit-box{background:#fff8e8;padding:20px;border-radius:10px;margin-top:20px}
+.cosmetic-list{margin-top:12px;color:#526078;line-height:1.7}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo" onclick="showHome()">StudyHub.</div>
+    <nav>
+        <a onclick="showHome()">Home</a>
+        <a onclick="showHome()">Subjects</a>
+    </nav>
+</header>
+
+<main id="app"></main>
+
+<footer>
+    <p>© 2026 StudyHub. Learn something new every day.</p>
+</footer>
+
+<script>
+// Each question contains:
+// Question, Option A, Option B, Option C, Option D, Correct answer index.
+
+function makeQuestions(rows) {
+    return rows.map(r => ({
+        q: r[0],
+        options: r.slice(1,5),
+        answer: r[5]
+    }));
+}
+
+const defaultSubjects = [
+{
+    name:"Mathematics",icon:"📐",
+    description:"Learn numbers, equations, and problem-solving.",
+    lesson:"Polynomials are algebraic expressions made up of variables, coefficients, and exponents. For example, 3x² + 5x + 2 is a polynomial. You can add and subtract polynomials by combining like terms.",
+    questions:makeQuestions([
+        ["What is the degree of 4x³ + 2x² + 5?","1","2","3","4",2],
+        ["What is 3x + 5x?","8x","15x","8x²","2x",0],
+        ["Which is a polynomial?","2/x","3x² + 2x + 1","√x","1/x²",1],
+        ["What is the coefficient of 7x?","7","x","1","0",0],
+        ["What is x² multiplied by x?","x²","x³","x⁴","2x",1],
+        ["What is 5 + 3?","2","8","15","53",1],
+        ["What is the constant in 4x + 9?","4","x","9","13",2],
+        ["What is 2x × 3?","5x","6x","6x²","2x",1],
+        ["What is the degree of 8x⁴?","2","3","4","8",2],
+        ["Which is a like term of 5x²?","3x","7x²","4x³","9",1]
+    ])
+},
+{
+    name:"Physics",icon:"⚡",
+    description:"Understand motion, energy, and electricity.",
+    lesson:"Physics is the study of matter, energy, motion, and forces. Speed measures how fast an object moves. Its formula is Speed = Distance ÷ Time. Force can change the motion of an object.",
+    questions:makeQuestions([
+        ["What is the formula for speed?","Distance × Time","Distance ÷ Time","Time ÷ Distance","Mass × Acceleration",1],
+        ["What is the SI unit of force?","Joule","Watt","Newton","Meter",2],
+        ["What is the SI unit of energy?","Joule","Newton","Ampere","Volt",0],
+        ["Which force pulls objects toward Earth?","Friction","Gravity","Magnetism","Tension",1],
+        ["What is the unit of electric current?","Volt","Ohm","Ampere","Watt",2],
+        ["What instrument measures temperature?","Thermometer","Barometer","Ammeter","Ruler",0],
+        ["What is the unit of power?","Joule","Watt","Newton","Meter",1],
+        ["What is acceleration?","Change in velocity over time","Distance only","Mass only","Force only",0],
+        ["What is the SI unit of mass?","Liter","Meter","Kilogram","Second",2],
+        ["Which law states that every action has an equal and opposite reaction?","First law","Second law","Third law","Law of gravity",2]
+    ])
+},
+{
+    name:"Biology",icon:"🧬",
+    description:"Explore living organisms and their systems.",
+    lesson:"Biology is the scientific study of living organisms. The cell is the basic structural and functional unit of life. Plant cells have a cell wall and chloroplasts, while animal cells do not.",
+    questions:makeQuestions([
+        ["What is the basic unit of life?","Atom","Organ","Cell","Tissue",2],
+        ["Which organelle produces energy for the cell?","Nucleus","Mitochondria","Cell wall","Ribosome",1],
+        ["Which structure is found in plant cells?","Chloroplast","Bone","Blood","Nerve",0],
+        ["What carries genetic information?","DNA","Water","Glucose","Protein only",0],
+        ["Which organ pumps blood?","Lungs","Brain","Heart","Kidney",2],
+        ["What process do plants use to make food?","Respiration","Photosynthesis","Digestion","Fermentation",1],
+        ["Which gas do plants absorb during photosynthesis?","Oxygen","Nitrogen","Carbon dioxide","Hydrogen",2],
+        ["What is the largest organ of the human body?","Heart","Skin","Liver","Brain",1],
+        ["Which system helps the body breathe?","Digestive","Respiratory","Nervous","Skeletal",1],
+        ["What is the control center of a cell?","Nucleus","Cell membrane","Cytoplasm","Vacuole",0]
+    ])
+},
+{
+    name:"Chemistry",icon:"🧪",
+    description:"Study elements, compounds, and reactions.",
+    lesson:"Chemistry is the study of matter and how substances interact. An atom is the smallest unit of an element that retains its chemical properties. Atoms contain protons, neutrons, and electrons.",
+    questions:makeQuestions([
+        ["What is the smallest unit of an element?","Cell","Atom","Molecule","Compound",1],
+        ["What charge does an electron have?","Positive","Negative","Neutral","No charge",1],
+        ["What is the chemical symbol for oxygen?","Ox","O","Og","On",1],
+        ["What is the chemical formula of water?","CO₂","O₂","H₂O","NaCl",2],
+        ["What particle has a positive charge?","Electron","Proton","Neutron","Photon",1],
+        ["What is the pH of a neutral solution?","0","5","7","14",2],
+        ["What is the chemical symbol for gold?","Ag","Au","Gd","Go",1],
+        ["Which state of matter has a fixed volume but no fixed shape?","Solid","Liquid","Gas","Plasma",1],
+        ["What is table salt commonly called?","Sodium chloride","Carbon dioxide","Hydrogen","Calcium",0],
+        ["What is the center of an atom called?","Electron cloud","Nucleus","Shell","Bond",1]
+    ])
+},
+{
+    name:"Programming",icon:"💻",
+    description:"Learn coding and create your own programs.",
+    lesson:"Programming is the process of writing instructions that a computer can follow. C is a programming language used in many applications. The printf() function displays output, while scanf() accepts input.",
+    questions:makeQuestions([
+        ["Which language is used in this example?","HTML","C","CSS","SQL",1],
+        ["Which function displays output in C?","scanf()","main()","printf()","input()",2],
+        ["Which symbol ends a C statement?"," . ",",",":",";",3],
+        ["Which data type stores whole numbers?","int","float","char","double",0],
+        ["Which data type stores a single character?","int","char","float","void",1],
+        ["What does #include do?","Adds a library header","Prints text","Ends a program","Creates a loop",0],
+        ["Which operator means addition?","-","+","*","/",1],
+        ["Which loop checks a condition before running?","while","do-while only after running","switch","return",0],
+        ["What is the entry point of a C program?","printf()","scanf()","main()","include()",2],
+        ["Which function reads formatted input in C?","printf()","scanf()","return()","start()",1]
+    ])
+},
+{
+    name:"English",icon:"📚",
+    description:"Improve grammar, reading, and writing skills.",
+    lesson:"English helps us communicate ideas through speaking and writing. A noun names a person, place, thing, or idea. A verb expresses an action or state of being.",
+    questions:makeQuestions([
+        ["Which word is a noun?","Run","Beautiful","School","Quickly",2],
+        ["Which word is a verb?","Jump","Table","Blue","Happy",0],
+        ["What does a noun name?","An action","A person, place, thing, or idea","A description","A sound",1],
+        ["Which word is an adjective?","Quickly","Run","Beautiful","Jump",2],
+        ["What is the plural of child?","Childs","Children","Childes","Childrens",1],
+        ["Which sentence is correct?","She go to school.","She goes to school.","She going school.","She gone school.",1],
+        ["What punctuation ends a question?","Period","Comma","Question mark","Colon",2],
+        ["Which is a pronoun?","Maria","They","House","Running",1],
+        ["What is the opposite of difficult?","Hard","Easy","Heavy","Long",1],
+        ["Which word is an adverb?","Slowly","Blue","Chair","Student",0]
+    ])
+}
+];
+
+let subjects = [];
+let currentSubject = 0;
+let currentTab = "lesson";
+let quizQuestions = [];
+let quizSubmitted = false;
+let editingSubjectIndex = null;
+
+const DEFAULT_NAMES = defaultSubjects.map(s => s.name.toLowerCase());
+const RANKS = [
+    {name:"Warrior", points:0}, {name:"Elite", points:100},
+    {name:"Master", points:300}, {name:"Grandmaster", points:600},
+    {name:"Epic", points:1000}, {name:"Legend", points:1600},
+    {name:"Mythic", points:2400}, {name:"Mythical Honor", points:3500},
+    {name:"Mythical Glory", points:5000}, {name:"Mythical Immortal", points:7000}
+];
+let profile = {rp:0, xp:0, history:{}, quizzes:0, correct:0, wrong:0};
+
+function loadProfile(){
+    try {
+        const saved = JSON.parse(localStorage.getItem("studyHubProfile"));
+        if(saved && typeof saved === "object") profile = {...profile, ...saved, history:saved.history || {}};
+    } catch(e) { console.log("Profile data could not be loaded."); }
+}
+function saveProfile(){localStorage.setItem("studyHubProfile", JSON.stringify(profile));}
+function getRank(){let rank=RANKS[0]; for(const r of RANKS){if(profile.rp>=r.points) rank=r;} return rank;}
+function getNextRank(){const i=RANKS.findIndex(r=>r.name===getRank().name); return RANKS[i+1] || null;}
+function getLevel(){return Math.floor(profile.xp/100)+1;}
+function profileHTML(){
+    const rank=getRank(), next=getNextRank();
+    const progress=next ? Math.min(100,((profile.rp-rank.points)/(next.points-rank.points))*100) : 100;
+    const xpProgress=profile.xp%100;
+    const cosmetics=[];
+    if(getLevel()>=2) cosmetics.push("Level 2 Badge");
+    if(getLevel()>=5) cosmetics.push("Level 5 Profile Frame");
+    if(getLevel()>=10) cosmetics.push("Level 10 Title");
+    if(getLevel()>=15) cosmetics.push("Level 15 Avatar");
+    if(getLevel()>=20) cosmetics.push("Level 20 Profile Frame");
+    return `<section class="profile-panel">
+        <div class="profile-top"><div><p class="muted">YOUR PLAYER PROFILE</p><div class="rank-name">🏆 ${rank.name}</div><p>${profile.rp} Rank Points (RP)</p></div>
+        <div><h3>Level ${getLevel()}</h3><p>${profile.xp} XP total</p><div class="progress-track" style="width:220px"><div class="progress-fill" style="width:${xpProgress}%"></div></div><small>${xpProgress}/100 XP to next level</small></div></div>
+        <div class="progress-track"><div class="progress-fill" style="width:${progress}%"></div></div>
+        <p class="muted">${next ? `${next.points-profile.rp} RP to ${next.name}` : "Maximum rank reached. Keep earning unlimited RP!"}</p>
+        <div class="profile-stats"><span>Quizzes: ${profile.quizzes}</span><span>Correct: ${profile.correct}</span><span>Wrong: ${profile.wrong}</span></div>
+        <div class="cosmetic-list"><b>Cosmetic rewards:</b> ${cosmetics.length ? cosmetics.join(" • ") : "Reach Level 2 to unlock your first cosmetic."}<br><small>Cosmetics are visual rewards only. They do not affect quiz scores.</small></div>
+    </section>`;
+}
+function awardRP(amount){profile.rp=Math.max(0,profile.rp+amount);saveProfile();}
+function awardXP(amount){profile.xp+=amount;saveProfile();}
+function questionKey(q){return JSON.stringify([q.q,q.options,q.answer]);}
+function saveData(){localStorage.setItem("studyHubData",JSON.stringify(subjects));}
+function loadData(){
+    const saved=localStorage.getItem("studyHubData");
+    if(saved){try{const parsed=JSON.parse(saved);if(Array.isArray(parsed)){subjects=parsed;subjects.forEach(s=>{if(!Array.isArray(s.questions))s.questions=[];if(!DEFAULT_NAMES.includes((s.name||"").toLowerCase()))s.custom=true;});return;}}catch(e){console.log("Saved data could not be loaded.");}}
+    subjects=defaultSubjects.map(s=>({...s,custom:false}));saveData();
+}
+function shuffle(array){const result=[...array];for(let i=result.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[result[i],result[j]]=[result[j],result[i]];}return result;}
+
+function showHome(){
+    const app=document.getElementById("app");
+    app.innerHTML=`<section class="hero"><h1>Welcome to StudyHub!</h1><p>Your learning space. Study, practice, and improve your knowledge.</p><input class="search" id="search" type="text" placeholder="Search for a subject..." oninput="searchSubjects()"></section>
+    <section class="container">${profileHTML()}<h2 class="section-title">Explore Subjects</h2><div class="subject-grid" id="subjectGrid"></div>
+    <div class="form-box"><h2>Customize Subjects</h2><p class="muted">Add your own subject or manage the custom subjects you created. Default subjects cannot be edited or removed.</p>
+    <form id="subjectForm"><input type="text" id="subjectName" placeholder="Subject name" required><input type="text" id="subjectIcon" placeholder="Subject icon or emoji, e.g. 🎨"><input type="text" id="subjectDescription" placeholder="Short subject description" required><textarea id="subjectLesson" placeholder="Write your lesson content here..." required></textarea><button type="submit">Add Subject</button></form><div id="subjectMessage"></div>
+    <div id="editSubjectBox"></div></div></section>`;
+    displaySubjects(subjects);
+    document.getElementById("subjectForm").onsubmit=function(event){event.preventDefault();
+        const name=document.getElementById("subjectName").value.trim();
+        if(subjects.some(s=>s.name.toLowerCase()===name.toLowerCase())){document.getElementById("subjectMessage").innerHTML='<p class="muted">A subject with that name already exists.</p>';return;}
+        subjects.push({name,icon:document.getElementById("subjectIcon").value.trim()||"📘",description:document.getElementById("subjectDescription").value.trim(),lesson:document.getElementById("subjectLesson").value.trim(),questions:[],custom:true});
+        saveData();document.getElementById("subjectMessage").innerHTML='<div class="result">Your subject was added successfully!</div>';document.getElementById("subjectForm").reset();displaySubjects(subjects);
+    };
+}
+function displaySubjects(list){
+    const grid=document.getElementById("subjectGrid");
+    grid.innerHTML=list.map(subject=>{const index=subjects.indexOf(subject);const custom=subject.custom===true || !DEFAULT_NAMES.includes(subject.name.toLowerCase());
+        return `<div class="subject-card"><div onclick="openSubject(${index})"><div class="subject-icon">${subject.icon}</div><h3>${subject.name}</h3><p>${subject.description}</p><button type="button">Open Subject</button></div>
+        ${custom?`<div class="subject-actions"><button class="secondary small" onclick="editSubject(${index})">Edit</button><button class="danger small" onclick="deleteSubject(${index})">Remove</button></div>`:""}</div>`;
+    }).join("");
+}
+function searchSubjects(){const value=document.getElementById("search").value.toLowerCase();displaySubjects(subjects.filter(s=>s.name.toLowerCase().includes(value)));}
+function editSubject(index){
+    const s=subjects[index];if(!s || (s.custom!==true && DEFAULT_NAMES.includes(s.name.toLowerCase())))return;
+    editingSubjectIndex=index;document.getElementById("editSubjectBox").innerHTML=`<div class="edit-box"><h3>Edit ${s.name}</h3><form id="editForm"><input id="editName" type="text" value="${escapeHTML(s.name)}" placeholder="Subject name" required><input id="editIcon" type="text" value="${escapeHTML(s.icon||"")}" placeholder="Icon"><input id="editDescription" type="text" value="${escapeHTML(s.description||"")}" placeholder="Description" required><textarea id="editLesson" required>${escapeHTML(s.lesson||"")}</textarea><button type="submit">Save Changes</button><button type="button" class="secondary" onclick="cancelEdit()">Cancel</button></form></div>`;
+    document.getElementById("editForm").onsubmit=function(e){e.preventDefault();const name=document.getElementById("editName").value.trim();if(subjects.some((x,i)=>i!==index&&x.name.toLowerCase()===name.toLowerCase())){alert("A subject with that name already exists.");return;}s.name=name;s.icon=document.getElementById("editIcon").value.trim()||"📘";s.description=document.getElementById("editDescription").value.trim();s.lesson=document.getElementById("editLesson").value.trim();saveData();cancelEdit();displaySubjects(subjects);};
+}
+function cancelEdit(){editingSubjectIndex=null;const box=document.getElementById("editSubjectBox");if(box)box.innerHTML="";}
+function deleteSubject(index){const s=subjects[index];if(!s || (s.custom!==true && DEFAULT_NAMES.includes(s.name.toLowerCase())))return;if(!confirm(`Remove "${s.name}" and its questions? This cannot be undone.`))return;subjects.splice(index,1);saveData();displaySubjects(subjects);cancelEdit();}
+function escapeHTML(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function openSubject(index){currentSubject=index;currentTab="lesson";quizQuestions=[];renderSubject();}
+function renderSubject(){const subject=subjects[currentSubject];if(!subject){showHome();return;}document.getElementById("app").innerHTML=`<section class="container"><div class="page"><span class="back" onclick="showHome()">← Back to Subjects</span><h1>${escapeHTML(subject.icon)} ${escapeHTML(subject.name)}</h1><p>${escapeHTML(subject.description)}</p><div class="tabs"><button class="${currentTab==="lesson"?"active":""}" onclick="changeTab('lesson')">📖 Lesson</button><button class="${currentTab==="quiz"?"active":""}" onclick="changeTab('quiz')">📝 Take Quiz</button><button class="${currentTab==="add"?"active":""}" onclick="changeTab('add')">➕ Add Question</button></div><div id="content"></div></div></section>`;if(currentTab==="lesson")renderLesson();if(currentTab==="quiz")renderQuiz();if(currentTab==="add")renderAddQuestion();}
+function changeTab(tab){currentTab=tab;renderSubject();}
+function renderLesson(){const s=subjects[currentSubject];document.getElementById("content").innerHTML=`<div class="lesson"><h2>Lesson: ${escapeHTML(s.name)}</h2><p>${escapeHTML(s.lesson)}</p><button onclick="changeTab('quiz')">Start Quiz →</button></div>`;}
+function renderQuiz(){
+    const subject=subjects[currentSubject],content=document.getElementById("content");
+    if(!quizQuestions.length||quizSubmitted){const key=subject.name;let used=profile.history[key]||[];let available=subject.questions.filter(q=>!used.includes(questionKey(q)));if(available.length<Math.min(10,subject.questions.length)){used=[];available=subject.questions;}quizQuestions=shuffle(available).slice(0,10);profile.history[key]=used;saveProfile();quizSubmitted=false;}
+    if(!quizQuestions.length){content.innerHTML=`<h2>${escapeHTML(subject.name)} Quiz</h2><p>You have not added any questions to this subject yet.</p><button onclick="changeTab('add')">Add Questions</button>`;return;}
+    content.innerHTML=`<h2>${escapeHTML(subject.name)} Quiz</h2><p class="muted">Answer all ${quizQuestions.length} randomized questions. Questions will not repeat until the available question bank has been used.</p><form id="quizForm">${quizQuestions.map((q,i)=>`<div class="question"><h3>${i+1}. ${escapeHTML(q.q)}</h3>${q.options.map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}" required> ${String.fromCharCode(65+j)}. ${escapeHTML(o)}</label>`).join("")}</div>`).join("")}<button type="submit">Submit Answers</button></form><div id="quizResult"></div>`;
+    document.getElementById("quizForm").onsubmit=function(event){event.preventDefault();let score=0,wrong=0,feedback="";
+        quizQuestions.forEach((q,i)=>{const selected=document.querySelector(`input[name="q${i}"]:checked`);const answer=Number(selected.value);if(answer===q.answer){score++;feedback+=`<div class="question"><h3>${i+1}. ${escapeHTML(q.q)}</h3><p class="correct">✓ Correct!</p></div>`;}else{wrong++;feedback+=`<div class="wrong"><h3>${i+1}. ${escapeHTML(q.q)}</h3><p>Your answer: ${escapeHTML(q.options[answer])}</p><p class="correct">Correct answer: ${String.fromCharCode(65+q.answer)}. ${escapeHTML(q.options[q.answer])}</p></div>`;}});
+        const total=quizQuestions.length,percentage=Math.round(score/total*100),earnedRP=score*10-wrong*5+10+(score===total?30:0),earnedXP=score*5+20+(score===total?20:0);
+        profile.quizzes++;profile.correct+=score;profile.wrong+=wrong;const oldRank=getRank().name;awardRP(earnedRP);awardXP(earnedXP);profile.history[subject.name]=[...(profile.history[subject.name]||[]),...quizQuestions.map(questionKey)];saveProfile();const newRank=getRank().name;quizSubmitted=true;
+        document.getElementById("quizResult").innerHTML=`<div class="result"><h2>Your Quiz Results</h2>Score: ${score} / ${total}<br>Percentage: ${percentage}%<br>Rank Points: ${earnedRP>=0?"+":""}${earnedRP} RP<br>Experience: +${earnedXP} XP<br>Current Rank: ${newRank}<br>${oldRank!==newRank?`Rank changed from ${oldRank} to ${newRank}!<br>`:""}${percentage>=75?"Great job! Keep learning!":"Keep practicing. Review the answer keys below."}</div><h2 style="margin-top:25px">Answer Review</h2>${feedback}<button onclick="startNewQuiz()">Take Another Random Quiz</button><button class="secondary" onclick="showHome()">View Profile</button>`;
+        document.querySelectorAll("#quizForm input").forEach(input=>input.disabled=true);
+    };
+}
+function startNewQuiz(){quizQuestions=[];quizSubmitted=false;renderQuiz();}
+function renderAddQuestion(){document.getElementById("content").innerHTML=`<h2>Add Your Own Question</h2><p class="muted">Create a multiple-choice question for this subject.</p><form id="addForm"><input type="text" id="newQuestion" placeholder="Enter your question" required><input type="text" id="option1" placeholder="Option A" required><input type="text" id="option2" placeholder="Option B" required><input type="text" id="option3" placeholder="Option C" required><input type="text" id="option4" placeholder="Option D" required><p>Choose the correct answer:</p><select id="correctAnswer"><option value="0">Option A</option><option value="1">Option B</option><option value="2">Option C</option><option value="3">Option D</option></select><button type="submit">Save Question</button></form><div id="saveMessage"></div>`;
+    document.getElementById("addForm").onsubmit=function(event){event.preventDefault();const subject=subjects[currentSubject];subject.questions.push({q:document.getElementById("newQuestion").value.trim(),options:[1,2,3,4].map(i=>document.getElementById("option"+i).value.trim()),answer:Number(document.getElementById("correctAnswer").value)});saveData();document.getElementById("saveMessage").innerHTML=`<div class="result">Question added successfully!<br>Total questions: ${subject.questions.length}</div>`;document.getElementById("addForm").reset();};
+}
+
+loadData();
+loadProfile();
+showHome();
+</script>
+
+</body>
+</html>
